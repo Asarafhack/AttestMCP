@@ -1,0 +1,17 @@
+services:
+  attestmcp-gateway:
+    build: .
+    container_name: attestmcp-gateway
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      - ATTESTMCP_HOME=/data/.attestmcp
+    volumes:
+      - attestmcp_data:/data/.attestmcp
+    restart: unless-stopped
+    read_only: false
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  attestmcp_data:

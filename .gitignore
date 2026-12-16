@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+.pytest_cache/
+.attestmcp/
+*.bak.*
+dist/
+build/
+*.egg-info/

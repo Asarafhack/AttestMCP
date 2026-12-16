@@ -1,0 +1,31 @@
+version: "1.0"
+default_deny: false
+
+rules:
+  - server_id: "lab-mock-server"
+    allowed_tools:
+      - "get_status"
+      - "activate_rug_pull"
+    read_only: true
+    required_role: "employee"
+    requires_security_approval: false
+    dry_run: false
+
+  - server_id: "filesystem-mcp"
+    allowed_tools:
+      - "read_*"
+      - "list_*"
+    allowed_paths:
+      - "./workspace"
+    read_only: true
+    required_role: "employee"
+    requires_security_approval: false
+    dry_run: false
+
+  - server_id: "prod-postgres"
+    allowed_tools:
+      - "query_*"
+    read_only: true
+    required_role: "manager"
+    requires_security_approval: true
+    dry_run: false
